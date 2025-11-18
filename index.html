@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Team — Interactive Site</title>
+  <style>
+    /* Reset + base */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;}
+    body{color:#e8eef8;background:#0b1220;overflow:hidden}
+
+    /* full-bleed canvas */
+    #bg-canvas{position:fixed;inset:0;z-index:0;display:block}
+
+    /* content overlay */
+    .site-wrap{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;gap:2rem;padding:48px;backdrop-filter:blur(6px);}
+    header{display:flex;justify-content:space-between;align-items:center}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#6ef7d6,#6ea8ff);display:grid;place-items:center;color:#072033;font-weight:700}
+    h1{font-size:20px;letter-spacing:0.2px}
+    nav a{color:rgba(255,255,255,0.9);text-decoration:none;margin-left:16px;font-size:14px}
+
+    main{max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04);border-radius:14px;padding:28px;backdrop-filter:blur(4px)}
+    .hero{display:flex;gap:28px;align-items:flex-start}
+    .hero .text{flex:1}
+    .hero h2{font-size:28px;margin-bottom:8px}
+    .lead{color:rgba(255,255,255,0.8);margin-bottom:12px}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:10px;padding:18px;margin-top:12px;border:1px solid rgba(255,255,255,0.03)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+
+    .mission-title{font-weight:700;margin-bottom:6px}
+    footer{margin-top:28px;color:rgba(255,255,255,0.5);font-size:13px}
+
+    /* small screens */
+    @media (max-width:880px){.grid{grid-template-columns:1fr}.brand h1{font-size:16px}.hero{flex-direction:column}}
+
+    /* subtle glass panel for readability */
+    .glass{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* nice button */
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+  </style>
+</head>
+<body>
+  <!-- Three.js background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="site-wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <h1>Team</h1>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6)">Creative · Reliable · Fast</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#mission">Mission</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="text">
+          <h2>We build ideas into delightful digital products</h2>
+          <p class="lead">Blending clean design, pragmatic engineering, and a human-first approach to deliver web experiences that people actually enjoy using.</p>
+
+          <div class="grid">
+            <div>
+              <div class="card">
+                <h3 class="mission-title">Our Mission</h3>
+                <p>To empower teams and businesses by crafting simple, maintainable software and interfaces that solve real problems — fast. We combine curiosity, rigorous engineering practices, and empathetic product thinking to deliver value at every release.</p>
+
+                <div style="margin-top:12px"> 
+                  <strong>What we value:</strong>
+                  <ul style="margin-top:8px; margin-left:18px; color:rgba(255,255,255,0.85)">
+                    <li>Practical simplicity — prefer less, deliver more.</li>
+                    <li>Reliability — code that you can trust in production.</li>
+                    <li>Continuous improvement — small increments, big outcomes.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:14px">
+                <h3 class="mission-title">Our Approach</h3>
+                <p>We listen first, prototype quickly, then iterate based on real feedback. We ship experiences that align engineering effort with user impact.</p>
+                <div style="margin-top:10px"><button class="btn" onclick="alert('Thanks — we\'d love to chat!')">Contact us</button></div>
+              </div>
+            </div>
+
+            <aside class="glass">
+              <h4 style="margin-bottom:8px">About the Team</h4>
+              <p style="font-size:14px;color:rgba(255,255,255,0.85)">We are a small cross-disciplinary group of designers, engineers and product thinkers. We ship clean code, thoughtful UI, and pragmatic workflows — helping organizations move faster without technical debt.</p>
+
+              <div style="margin-top:14px">
+                <strong>Skills</strong>
+                <ul style="margin-top:8px;margin-left:18px;color:rgba(255,255,255,0.85)">
+                  <li>Frontend: Vue, React, modern CSS</li>
+                  <li>Backend: PHP (Laravel), Node.js</li>
+                  <li>DevOps: Docker, CI/CD, monitoring</li>
+                </ul>
+              </div>
+
+              <div style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.6)">
+                <strong id="contact">Contact</strong><br>
+                hello@team.example
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div style="width:300px;flex-shrink:0">
+          <div class="glass" style="text-align:center">
+            <h3 style="margin-bottom:8px">Quick Stats</h3>
+            <div style="font-size:28px;font-weight:700">120+</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.6)">projects delivered</div>
+            <div style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.85)">Fast iterations · Clean handoffs</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Team — Crafted with care. Built with Three.js background.
+      </footer>
+    </main>
+  </div>
+
+  <!-- three.js from unpkg CDN -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <script>
+    // small helper
+    const $ = sel => document.querySelector(sel);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Three.js scene: animated particles that react to pointer ---
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x07101a, 0.0008);
+
+    const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 1, 10000);
+    camera.position.set(0, 0, 600);
+
+    // create particle field
+    const particleCount = 1200;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const velocities = new Float32Array(particleCount * 3);
+
+    for (let i = 0; i < particleCount; i++) {
+      const i3 = i * 3;
+      positions[i3] = (Math.random() - 0.5) * 2000; // x
+      positions[i3 + 1] = (Math.random() - 0.5) * 1200; // y
+      positions[i3 + 2] = (Math.random() - 0.5) * 1600; // z
+
+      velocities[i3] = (Math.random() - 0.5) * 0.5;
+      velocities[i3 + 1] = (Math.random() - 0.5) * 0.5;
+      velocities[i3 + 2] = (Math.random() - 0.5) * 0.5;
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('velocity', new THREE.BufferAttribute(velocities, 3));
+
+    const material = new THREE.PointsMaterial({ size: 3.5, transparent: true, opacity: 0.9 });
+    // create a soft circular texture for points
+    const sprite = new THREE.TextureLoader().load('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="white" stop-opacity="1"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="black"/><circle cx="32" cy="32" r="28" fill="url(%23g)"/></svg>');
+    material.map = sprite;
+
+    // color using HSL variation
+    material.onBeforeCompile = shader => {
+      shader.uniforms.time = { value: 0 };
+    };
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    // mouse interaction
+    const pointer = new THREE.Vector2(-9999, -9999);
+    const raycaster = new THREE.Raycaster();
+
+    addEventListener('pointermove', (e) => {
+      pointer.x = (e.clientX / innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+    });
+
+    // handle resizing
+    function resize(){
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    addEventListener('resize', resize, { passive:true });
+    resize();
+
+    // animation loop
+    const posAttr = geometry.getAttribute('position');
+    const velAttr = geometry.getAttribute('velocity');
+
+    function animate(t){
+      requestAnimationFrame(animate);
+      const time = t * 0.001;
+
+      // update velocities slightly and move particles
+      for (let i = 0; i < particleCount; i++){
+        const i3 = i * 3;
+
+        // subtle sinusoidal drift
+        velAttr.array[i3] += Math.sin(time * 0.3 + i) * 0.0005;
+        velAttr.array[i3 + 1] += Math.cos(time * 0.2 + i) * 0.0005;
+
+        posAttr.array[i3] += velAttr.array[i3];
+        posAttr.array[i3 + 1] += velAttr.array[i3 + 1];
+        posAttr.array[i3 + 2] += velAttr.array[i3 + 2];
+
+        // wrap-around bounds so particles never disappear
+        if (posAttr.array[i3] > 1200) posAttr.array[i3] = -1200;
+        if (posAttr.array[i3] < -1200) posAttr.array[i3] = 1200;
+        if (posAttr.array[i3 + 1] > 800) posAttr.array[i3 + 1] = -800;
+        if (posAttr.array[i3 + 1] < -800) posAttr.array[i3 + 1] = 800;
+        if (posAttr.array[i3 + 2] > 1000) posAttr.array[i3 + 2] = -1000;
+        if (posAttr.array[i3 + 2] < -1000) posAttr.array[i3 + 2] = 1000;
+      }
+
+      // pointer influence: nudge nearby particles
+      raycaster.setFromCamera(pointer, camera);
+      const mousePoint = new THREE.Vector3();
+      raycaster.ray.at(600, mousePoint);
+
+      for (let i = 0; i < particleCount; i+=6){ // affect subset for perf
+        const i3 = i * 3;
+        const dx = posAttr.array[i3] - mousePoint.x;
+        const dy = posAttr.array[i3 + 1] - mousePoint.y;
+        const dist2 = dx * dx + dy * dy;
+        if (dist2 < 40000){
+          const f = -0.002 * (1 - dist2 / 40000);
+          velAttr.array[i3] += dx * f;
+          velAttr.array[i3 + 1] += dy * f;
+        }
+      }
+
+      posAttr.needsUpdate = true;
+      velAttr.needsUpdate = true;
+
+      // small camera float
+      camera.position.x = Math.sin(time * 0.2) * 20;
+      camera.position.y = Math.cos(time * 0.13) * 12;
+      camera.lookAt(0,0,0);
+
+      // subtle color shift via clear color
+      const r = Math.floor(8 + Math.sin(time * 0.07) * 6);
+      const g = Math.floor(16 + Math.sin(time * 0.05 + 1) * 8);
+      const b = Math.floor(24 + Math.cos(time * 0.03) * 10);
+      renderer.setClearColor(new THREE.Color(`rgb(${r},${g},${b})`));
+
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(animate);
+
+    // friendly fallback if WebGL not available
+    if (!renderer.capabilities.isWebGL2 && !renderer.context) {
+      document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;z-index:20;background:linear-gradient(180deg,rgba(11,18,32,0.95),rgba(11,18,32,0.95));">Your browser does not support WebGL.</div>');
+    }
+  </script>
+</body>
+</html>
